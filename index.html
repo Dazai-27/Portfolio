@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gen-Z Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#090909;
+overflow-x:hidden;
+color:white;
+}
+
+body::before{
+content:"";
+position:fixed;
+width:700px;
+height:700px;
+background:linear-gradient(#00ffe5,#0084ff);
+border-radius:50%;
+filter:blur(140px);
+top:-300px;
+left:-250px;
+opacity:.35;
+animation:float 12s ease-in-out infinite;
+}
+
+body::after{
+content:"";
+position:fixed;
+width:650px;
+height:650px;
+background:linear-gradient(#ff00d4,#8b5cf6);
+border-radius:50%;
+filter:blur(150px);
+bottom:-300px;
+right:-250px;
+opacity:.35;
+animation:float2 14s ease-in-out infinite;
+}
+
+@keyframes float{
+50%{
+transform:translate(120px,80px);
+}
+}
+
+@keyframes float2{
+50%{
+transform:translate(-150px,-70px);
+}
+}
+
+nav{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:25px 8%;
+position:fixed;
+width:100%;
+z-index:999;
+backdrop-filter:blur(18px);
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+background:linear-gradient(90deg,#00ffe7,#ff00ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+nav ul{
+display:flex;
+gap:35px;
+list-style:none;
+}
+
+nav a{
+text-decoration:none;
+color:white;
+transition:.3s;
+}
+
+nav a:hover{
+color:#00ffe7;
+}
+
+.hero{
+
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:100px 8%;
+}
+
+.card{
+
+width:100%;
+max-width:1150px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:60px;
+border-radius:35px;
+background:rgba(255,255,255,.07);
+border:1px solid rgba(255,255,255,.12);
+backdrop-filter:blur(25px);
+transform-style:preserve-3d;
+transition:.15s;
+box-shadow:
+0 20px 50px rgba(0,0,0,.4);
+}
+
+.left{
+width:55%;
+transform:translateZ(40px);
+}
+
+.left h1{
+
+font-size:65px;
+line-height:1.1;
+margin-bottom:20px;
+}
+
+.left h1 span{
+
+background:linear-gradient(90deg,#00ffe5,#00a2ff,#ff00f2);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.left p{
+
+font-size:18px;
+color:#ddd;
+margin-bottom:35px;
+line-height:1.8;
+}
+
+.btn{
+
+padding:15px 35px;
+border:none;
+border-radius:50px;
+background:linear-gradient(45deg,#00ffe7,#6a5cff);
+color:white;
+font-size:17px;
+cursor:pointer;
+transition:.4s;
+}
+
+.btn:hover{
+
+transform:scale(1.08);
+box-shadow:0 0 35px cyan;
+}
+
+.right{
+
+display:flex;
+justify-content:center;
+align-items:center;
+width:40%;
+transform-style:preserve-3d;
+}
+
+.cube{
+
+width:260px;
+height:260px;
+position:relative;
+transform-style:preserve-3d;
+animation:rotate 15s linear infinite;
+}
+
+.face{
+
+position:absolute;
+width:260px;
+height:260px;
+border:2px solid rgba(255,255,255,.15);
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(12px);
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:70px;
+font-weight:bold;
+color:white;
+}
+
+.front{transform:translateZ(130px);}
+.back{transform:rotateY(180deg) translateZ(130px);}
+.rightf{transform:rotateY(90deg) translateZ(130px);}
+.leftf{transform:rotateY(-90deg) translateZ(130px);}
+.top{transform:rotateX(90deg) translateZ(130px);}
+.bottom{transform:rotateX(-90deg) translateZ(130px);}
+
+@keyframes rotate{
+
+100%{
+transform:rotateX(360deg) rotateY(360deg);
+}
+
+}
+
+section{
+
+padding:120px 8%;
+}
+
+.title{
+
+text-align:center;
+font-size:45px;
+margin-bottom:70px;
+}
+
+.grid{
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:35px;
+}
+
+.box{
+
+background:rgba(255,255,255,.07);
+padding:40px;
+border-radius:25px;
+backdrop-filter:blur(20px);
+transition:.4s;
+border:1px solid rgba(255,255,255,.1);
+
+}
+
+.box:hover{
+
+transform:translateY(-15px) rotateX(10deg);
+box-shadow:0 25px 40px rgba(0,255,255,.2);
+
+}
+
+.box h2{
+
+margin-bottom:15px;
+color:#00ffe5;
+}
+
+footer{
+
+padding:40px;
+text-align:center;
+color:#aaa;
+
+}
+
+@media(max-width:900px){
+
+.card{
+
+flex-direction:column-reverse;
+text-align:center;
+}
+
+.left,.right{
+
+width:100%;
+}
+
+.left h1{
+
+font-size:48px;
+margin-top:40px;
+}
+
+.cube{
+
+width:200px;
+height:200px;
+}
+
+.face{
+
+width:200px;
+height:200px;
+}
+
+.front{transform:translateZ(100px);}
+.back{transform:rotateY(180deg) translateZ(100px);}
+.rightf{transform:rotateY(90deg) translateZ(100px);}
+.leftf{transform:rotateY(-90deg) translateZ(100px);}
+.top{transform:rotateX(90deg) translateZ(100px);}
+.bottom{transform:rotateX(-90deg) translateZ(100px);}
+
+}
+
+</style>
+
+</head>
+<body>
+
+<nav>
+
+<div class="logo">PORTFOLIO</div>
+
+<ul>
+
+<li><a href="#">Home</a></li>
+<li><a href="#">Projects</a></li>
+<li><a href="#">Skills</a></li>
+<li><a href="#">Contact</a></li>
+
+</ul>
+
+</nav>
+
+<section class="hero">
+
+<div class="card" id="card">
+
+<div class="left">
+
+<h1>Hey 👋<br>I'm <span>Bhagwat Patel</span></h1>
+
+<p>
+Creative Developer & UI Designer building futuristic digital experiences
+with modern web technologies.
+</p>
+
+<button class="btn">
+Explore →
+</button>
+
+</div>
+
+<div class="right">
+
+<div class="cube">
+
+<div class="face front">💻</div>
+<div class="face back">⚡</div>
+<div class="face rightf">🚀</div>
+<div class="face leftf">🔥</div>
+<div class="face top">AI</div>
+<div class="face bottom">3D</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h1 class="title">Projects</h1>
+
+<div class="grid">
+
+<div class="box">
+<h2>AI Assistant</h2>
+<p>Voice powered desktop AI with automation.</p>
+</div>
+
+<div class="box">
+<h2>Cyber Security</h2>
+<p>Ethical hacking & penetration testing portfolio.</p>
+</div>
+
+<div class="box">
+<h2>UI Design</h2>
+<p>Glassmorphism, 3D and futuristic interfaces.</p>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h1 class="title">Skills</h1>
+
+<div class="grid">
+
+<div class="box">
+<h2>HTML CSS JS</h2>
+</div>
+
+<div class="box">
+<h2>Python</h2>
+</div>
+
+<div class="box">
+<h2>Cyber Security</h2>
+</div>
+
+<div class="box">
+<h2>Linux</h2>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+Designed with ❤️ in Gen-Z Style
+
+</footer>
+
+<script>
+
+const card=document.getElementById("card");
+
+document.addEventListener("mousemove",(e)=>{
+
+let x=(window.innerWidth/2-e.clientX)/25;
+
+let y=(window.innerHeight/2-e.clientY)/25;
+
+card.style.transform=
+`rotateY(${-x}deg) rotateX(${y}deg)`;
+
+});
+
+document.addEventListener("mouseleave",()=>{
+
+card.style.transform="rotateX(0) rotateY(0)";
+
+});
+
+</script>
+
+</body>
+</html>
